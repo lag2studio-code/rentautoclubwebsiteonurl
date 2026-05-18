@@ -1,0 +1,37 @@
+[
+  {
+    "id": "user-admin",
+    "name": "Admin",
+    "email": "admin@autoclub.com",
+    "password": "admin123",
+    "role": "admin"
+  },
+  {
+    "id": "user-ops",
+    "name": "Operations",
+    "email": "ops@autoclub.com",
+    "password": "ops123",
+    "role": "admin"
+  },
+  {
+    "id": "user-1778711617568",
+    "name": "acceptaccept accept accept accept ",
+    "email": "accept accept accept accept accept",
+    "password": "noob0000",
+    "role": "broker"
+  },
+  {
+    "id": "user-1778864976579",
+    "name": "DBEIFDEHFHIEDVF",
+    "email": "DBEIFDEHFHIEDVFDBEIFDEHFHIEDVF",
+    "password": "DBEIFDEHFHIEDVFDBEIFDEHFHIEDVF",
+    "role": "broker"
+  },
+  {
+    "id": "user-1778865012311",
+    "name": "GDUDUTCUTVGDUDUTCUTVGDUDUTCUTV",
+    "email": "GDUDUTCUTV",
+    "password": "DBEIFDEHFHIEDVFDBEIFDEHFHIEDVF",
+    "role": "user"
+  }
+]

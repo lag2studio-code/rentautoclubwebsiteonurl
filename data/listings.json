@@ -1,0 +1,125 @@
+[
+  {
+    "id": "listing-1",
+    "title": "Audi A6 Prestige",
+    "category": "Sedan",
+    "location": "Berlin",
+    "price": 79,
+    "rating": 4.9,
+    "reviews": 182,
+    "host": "Amelia",
+    "verified": true,
+    "badge": "Verified owner",
+    "description": "Premium executive sedan with leather interior, modern safety features, and seamless pickup close to the city center.",
+    "features": [
+      "GPS navigation",
+      "Leather seats",
+      "Current mileage: 12,345 km",
+      "Bluetooth audio",
+      "Automatic transmission",
+      "Petrol"
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1523986371872-9d3ba2e2f8f8?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "reviewsList": [
+      {
+        "author": "Lena K.",
+        "rating": 5,
+        "comment": "Perfect car for a city business trip. Comfortable and clean."
+      },
+      {
+        "author": "Jonas T.",
+        "rating": 5,
+        "comment": "Great value and easy pickup process."
+      }
+    ],
+    "availableDates": [
+      "2026-05-26",
+      "2026-05-27",
+      "2026-05-29"
+    ]
+  },
+  {
+    "id": "listing-2",
+    "title": "Munich Electric SUV",
+    "category": "SUV",
+    "location": "Munich",
+    "price": 98,
+    "rating": 4.8,
+    "reviews": 97,
+    "host": "Luca",
+    "verified": true,
+    "badge": "Eco-friendly",
+    "description": "Spacious electric SUV with all-wheel drive, fast charging support, and premium comfort for family road trips.",
+    "features": [
+      "AWD",
+      "Fast charging",
+      "Child seat available",
+      "Panorama roof",
+      "Current mileage: 8,900 km",
+      "Electric"
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "reviewsList": [
+      {
+        "author": "Sara W.",
+        "rating": 5,
+        "comment": "Great ride and surprisingly roomy for the whole family."
+      },
+      {
+        "author": "Tim F.",
+        "rating": 4.5,
+        "comment": "Excellent support and the electric range was fantastic."
+      }
+    ],
+    "availableDates": [
+      "2026-05-22",
+      "2026-05-23",
+      "2026-05-25"
+    ]
+  },
+  {
+    "id": "listing-3",
+    "title": "Hamburg Family Van",
+    "category": "Van",
+    "location": "Hamburg",
+    "price": 82,
+    "rating": 4.7,
+    "reviews": 54,
+    "host": "Nina",
+    "verified": true,
+    "badge": "Family friendly",
+    "description": "Comfortable seven-seat van with flexible luggage space, ideal for group travel and longer journeys.",
+    "features": [
+      "Seven seats",
+      "Large cargo space",
+      "Roof rack",
+      "Bluetooth stereo",
+      "Current mileage: 15,200 km",
+      "Diesel"
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1518546305920-71f59f89b682?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "reviewsList": [
+      {
+        "author": "Claudia M.",
+        "rating": 5,
+        "comment": "Great van for our weekend getaway. Very roomy and reliable."
+      },
+      {
+        "author": "Erik L.",
+        "rating": 4.5,
+        "comment": "Perfect for family trips with lots of luggage."
+      }
+    ],
+    "availableDates": [
+      "2026-05-20",
+      "2026-05-24",
+      "2026-05-28"
+    ]
+  }
+]

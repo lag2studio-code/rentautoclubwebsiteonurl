@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Autoclub — Premium Car Rentals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.socket.io/4.8.3/socket.io.min.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <div class="brand-title">Autoclub</div>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <button class="nav-link active" data-page="home" onclick="showPage('home')">Home</button>
+        <button class="nav-link" data-page="browse" onclick="showPage('browse')">Browse</button>
+        <button class="nav-link" data-page="calendar" onclick="showPage('calendar')">Calendar</button>
+        <button class="nav-link" data-page="dashboard" onclick="showPage('dashboard')">Dashboard</button>
+        <button class="nav-link hidden" id="porterNav" data-page="porter" onclick="showPage('porter')">Porter</button>
+        <button class="nav-link hidden" id="adminNav" data-page="admin" onclick="showPage('admin')">Admin</button>
+        <button class="nav-link hidden" id="brokerNav" data-page="broker" onclick="showPage('broker')">Broker</button>
+        <button class="nav-link" data-page="account" onclick="showPage('account')">Account</button>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-secondary" onclick="openAuthModal('login')">Sign In</button>
+        <button class="btn-primary" onclick="openAuthModal('signup')">Get Started</button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <section class="page active" id="page-home">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <span class="eyebrow">Premium car rentals</span>
+            <h1>Discover, book, and list premium vehicles with complete confidence.</h1>
+            <p>autoclub makes it effortless for renters and owners to connect through verified cars, seamless checkout, and transparent reviews.</p>
+            <div class="hero-actions">
+              <button class="btn-primary" onclick="showPage('browse')">Browse cars</button>
+              <button class="btn-secondary" onclick="handleListVehicle()">List your vehicle</button>
+            </div>
+            <div class="hero-features">
+              <div><strong>Fast booking</strong> Reserve the perfect car in seconds.</div>
+              <div><strong>Verified owners</strong> Every vehicle is checked and trusted.</div>
+              <div><strong>Secure checkout</strong> Multiple payment options with instant confirmation.</div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card">
+              <div class="hero-card-meta">Top rated rental</div>
+              <div class="hero-card-title">Audi A6 Prestige</div>
+              <div class="hero-card-detail">4.9 · 182 reviews · Verified owner</div>
+              <div class="hero-card-footer">
+                <span>From $79 / day</span>
+                <button class="btn-primary btn-sm" onclick="openListing('listing-1')">View</button>
+              </div>
+            </div>
+            <div class="hero-badge-row">
+              <div class="badge-pill">Secure payments</div>
+              <div class="badge-pill">24/7 support</div>
+              <div class="badge-pill">Flexible pickup</div>
+            </div>
+          </div>
+        </div>
+
+        <section class="section-block">
+          <div class="section-title-row">
+            <div>
+              <h2>Trending car rentals</h2>
+              <p>High-demand vehicles ready for instant pickup.</p>
+            </div>
+            <button class="text-link" onclick="showPage('browse')">View all</button>
+          </div>
+          <div id="trendingGrid" class="trending-grid"></div>
+        </section>
+
+        <section class="section-block trust-block">
+          <div class="trust-card">
+            <h3>Verified hosts</h3>
+            <p>Every host has completed identity verification and trust checks.</p>
+          </div>
+          <div class="trust-card">
+            <h3>Secure checkout</h3>
+            <p>Payments are encrypted and protected by industry-standard protocols.</p>
+          </div>
+          <div class="trust-card">
+            <h3>Fast support</h3>
+            <p>Our operations team is available around the clock for guests and hosts.</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="calendar-panel">
+          <div class="calendar-header">
+            <span class="eyebrow">Availability</span>
+            <h2>Car Rental Calendar</h2>
+            <p>Check availability and plan your rental dates.</p>
+          </div>
+          <div id="calendarContainer" class="calendar-container"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-browse">
+        <div class="browse-header">
+          <div>
+            <span class="eyebrow">Browse cars</span>
+            <h2>Search thousands of premium rentals</h2>
+          </div>
+          <div class="sort-group">
+            <label>Sort by
+              <select id="sortOrder" onchange="applySearchFilters()">
+                <option value="recommended">Recommended</option>
+                <option value="price-asc">Price low to high</option>
+                <option value="price-desc">Price high to low</option>
+                <option value="rating">Top rated</option>
+              </select>
+            </label>
+            <button class="btn-secondary browse-date-button" type="button" onclick="toggleBrowseDateSearch()">Date</button>
+          </div>
+        </div>
+        <div class="browse-search">
+          <div class="search-card">
+            <div class="search-grid search-grid-simple">
+              <label class="search-field search-field-full">
+                <span>Search</span>
+                <input id="searchLocation" type="text" placeholder="Search cars, city, or category" oninput="applySearchFilters()" />
+              </label>
+              <label class="search-field search-field-hidden" id="browseDateField">
+                <span>Date</span>
+                <input id="searchDate" type="date" onchange="applySearchFilters()" />
+              </label>
+              <button class="btn-primary btn-block search-submit" onclick="applySearchFilters()">Search</button>
+            </div>
+          </div>
+        </div>
+        <div class="browse-layout">
+          <aside class="filter-panel">
+            <div class="filter-card">
+              <h3>Filters</h3>
+              <div class="filter-group">
+                <label>Category</label>
+                <select id="filterCategory" onchange="applySearchFilters()">
+                  <option value="all">All categories</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label>Availability</label>
+                <input id="filterDate" type="date" onchange="applySearchFilters()" />
+              </div>
+              <div class="filter-group">
+                <label>Price range</label>
+                <select id="filterPrice" onchange="applySearchFilters()">
+                  <option value="any">Any price</option>
+                  <option value="0-100">Under $100</option>
+                  <option value="100-200">$100 - $200</option>
+                  <option value="200+">$200+</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label>Rating</label>
+                <select id="filterRating" onchange="applySearchFilters()">
+                  <option value="any">Any rating</option>
+                  <option value="4">4 stars & above</option>
+                  <option value="4.5">4.5 stars & above</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label>Location</label>
+                <input id="filterLocation" type="text" placeholder="City or region" oninput="applySearchFilters()" />
+              </div>
+              <button class="btn-primary btn-block" onclick="resetSearchFilters()">Clear filters</button>
+            </div>
+          </aside>
+          <div class="browse-results">
+            <div id="browseStats" class="browse-stats"></div>
+            <div id="browseGrid" class="card-grid"></div>
+            <div id="emptyResults" class="empty-state">No listings match the selected filters. Try broadening your search or updating the date.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-listing">
+        <div class="listing-detail-page">
+          <button class="text-link back-link" onclick="showPage('browse')">← Back to browse</button>
+          <div class="listing-detail-grid">
+            <div class="listing-gallery">
+              <div class="gallery-main" id="listingMainImage"></div>
+              <div class="gallery-thumbs" id="listingThumbs"></div>
+            </div>
+            <div class="listing-summary">
+              <div class="listing-headline">
+                <div>
+                  <span id="listingCategory" class="eyebrow"></span>
+                  <h1 id="listingTitle"></h1>
+                </div>
+                <div class="price-badge" id="listingPrice"></div>
+              </div>
+              <div class="listing-meta">
+                <span id="listingRating"></span>
+                <span id="listingLocation"></span>
+                <span id="listingHost"></span>
+              </div>
+              <div class="feature-grid" id="listingFeatures"></div>
+              <div class="booking-panel">
+                <div class="booking-block">
+                  <label>Booking Date</label>
+                  <input id="checkoutDate" type="date" placeholder="Select rental date" />
+                </div>
+                <div class="booking-block">
+                  <label>Vehicle Description</label>
+                  <p id="listingDescription" class="listing-intro"></p>
+                </div>
+                <div class="booking-pricebreak">
+                  <div><span>Base price</span><span id="checkoutBase"></span></div>
+                  <div><span>Service fee</span><span id="checkoutFee"></span></div>
+                  <div class="booking-total"><span>Total estimate</span><span id="checkoutTotal"></span></div>
+                </div>
+                <button class="btn-primary btn-block" onclick="openCheckoutModal()">Continue to booking</button>
+              </div>
+            </div>
+          </div>
+          <div class="listing-extra">
+            <div class="profile-card">
+              <div class="profile-avatar" id="hostAvatar"></div>
+              <div>
+                <div class="profile-name" id="hostName"></div>
+                <div class="profile-subtitle" id="hostStatus"></div>
+              </div>
+            </div>
+            <div class="review-panel">
+              <div class="review-heading">
+                <h3>Guest reviews</h3>
+                <span id="listingReviewCount"></span>
+              </div>
+              <div id="reviewList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-dashboard">
+        <div class="dashboard-grid">
+          <div class="dashboard-header">
+            <span class="eyebrow">Account</span>
+            <h2 id="dashboardHeadline">Dashboard</h2>
+            <p id="dashboardSubtitle">Manage bookings, listings, and payments in one place.</p>
+          </div>
+          <div class="dashboard-widgets">
+            <div class="dashboard-card">
+              <h3>Upcoming bookings</h3>
+              <div id="dashboardBookings"></div>
+            </div>
+            <div class="dashboard-card">
+              <h3>Your listings</h3>
+              <div id="dashboardListings"></div>
+            </div>
+            <div class="dashboard-card featured-card">
+              <h3>Quick actions</h3>
+              <button class="btn-primary btn-block" onclick="showPage('browse')">Discover more cars</button>
+              <button class="btn-secondary btn-block" onclick="handleListVehicle()">Create a new listing</button>
+              <button class="btn-secondary btn-block hidden" id="brokerPostJobButton" onclick="showPage('porter')">Post porter job</button>
+              <button class="btn-primary btn-block hidden" id="adminListCarsButton" onclick="showPage('admin')">List cars</button>
+              <button class="btn-primary btn-block hidden" id="brokerDashboardButton" onclick="showPage('broker')">Broker Dashboard</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-porter">
+        <div class="porter-panel">
+          <div class="section-title-row">
+            <div>
+              <span class="eyebrow">Porter marketplace</span>
+              <h2>Jobs for porters and brokers</h2>
+              <p>Porters can accept jobs and keep status updated. Brokers can post new pickup/drop-off assignments with payment details.</p>
+            </div>
+          </div>
+
+          <div class="porter-grid">
+            <div id="porterBrokerForm" class="broker-job-form"></div>
+            <div id="porterJobList" class="job-listings"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-admin">
+        <div class="admin-panel">
+          <div class="section-title-row">
+            <div>
+              <span class="eyebrow">Admin tools</span>
+              <h2>Approval hub and fleet control</h2>
+              <p>Admins can review pending documents, approve broker bookings, and manage the fleet with fast actions.</p>
+            </div>
+          </div>
+          <div class="admin-grid">
+            <div class="admin-card" id="adminListingForm"></div>
+            <div class="admin-card" id="adminApprovalPanel"></div>
+            <div class="admin-card" id="adminRecordingsPanel"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-broker">
+        <div class="broker-panel">
+          <div class="section-title-row">
+            <div>
+              <span class="eyebrow">Broker workflow</span>
+              <h2>Client Requests & Bookings</h2>
+              <p>Manage client requests, search available cars, create bookings, and oversee the complete rental workflow.</p>
+            </div>
+          </div>
+          <div class="broker-grid">
+            <div class="broker-section">
+              <h3>Client Requests</h3>
+              <div id="clientRequests" class="client-requests-list"></div>
+              <button class="btn-primary" onclick="openNewClientRequestModal()">New Client Request</button>
+            </div>
+            <div class="broker-section">
+              <h3>Active Bookings</h3>
+              <div id="activeBookings" class="active-bookings-list"></div>
+            </div>
+            <div class="broker-section">
+              <h3>Car Search & Availability</h3>
+              <div class="car-search-panel">
+                <div class="search-grid">
+                  <label>
+                    <span>Pickup Date</span>
+                    <input id="brokerSearchDate" type="date" onchange="searchAvailableCars()" />
+                  </label>
+                  <label>
+                    <span>Location</span>
+                    <input id="brokerSearchLocation" type="text" placeholder="City or region" oninput="searchAvailableCars()" />
+                  </label>
+                  <label>
+                    <span>Category</span>
+                    <select id="brokerSearchCategory" onchange="searchAvailableCars()">
+                      <option value="all">All categories</option>
+                    </select>
+                  </label>
+                </div>
+                <div id="availableCars" class="available-cars-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-account">
+        <div class="account-panel">
+          <div class="account-card">
+            <h2>Account settings</h2>
+            <label>Full name<input id="accountName" type="text" /></label>
+            <label>Email address<input id="accountEmail" type="email" /></label>
+            <label>Role<select id="accountRole"><option value="user">User</option><option value="broker">Broker</option><option value="porter">Porter</option></select></label>
+            <button class="btn-primary btn-block" onclick="saveAccountSettings()">Save changes</button>
+          </div>
+          <div class="account-card secure-card">
+            <h3>Secure booking</h3>
+            <p>All payments are protected and masked through our secure gateway. Easily manage invoices, payouts, and refunds.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>© 2026 autoclub. Designed for trusted car rentals.</div>
+      <div class="footer-links">
+        <a href="#" onclick="showToast('Privacy policy coming soon.')">Privacy</a>
+        <a href="#" onclick="showToast('Terms coming soon.')">Terms</a>
+        <a href="#" onclick="showToast('Support coming soon.')">Support</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="mobile-bottom-nav" id="mobileBottomNav">
+    <button class="mobile-nav-btn active" data-page="home" onclick="showPage('home')">Home</button>
+    <button class="mobile-nav-btn" data-page="browse" onclick="showPage('browse')">Browse</button>
+    <button class="mobile-nav-btn" data-page="calendar" onclick="showPage('calendar')">Calendar</button>
+    <button class="mobile-nav-btn" data-page="dashboard" onclick="showPage('dashboard')">Dashboard</button>
+    <button class="mobile-nav-btn hidden" id="mobilePorterNav" data-page="porter" onclick="showPage('porter')">Porter</button>
+    <button class="mobile-nav-btn hidden" id="mobileAdminNav" data-page="admin" onclick="showPage('admin')">Admin</button>
+    <button class="mobile-nav-btn hidden" id="mobileBrokerNav" data-page="broker" onclick="showPage('broker')">Broker</button>
+    <button class="mobile-nav-btn" data-page="account" onclick="showPage('account')">Account</button>
+  </div>
+
+  <!-- Broker / Porter / Admin: Upload recording FAB -->
+  <button id="uploadRecordingButton" class="fab-upload hidden" onclick="openRecordingUploadModal()">Upload recording</button>
+
+  <!-- Recording upload modal -->
+  <div class="modal-overlay" id="recordingModal" style="display:none;">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeRecordingUploadModal()">×</button>
+      <div style="padding: 8px 0 0;">
+        <h3>Submit vehicle recording</h3>
+        <p class="section-description">Upload the dashcam/inspection video for the vehicle.</p>
+      </div>
+      <form id="recordingUploadForm" onsubmit="submitRecordingUpload(event)">
+        <div class="form-group">
+          <label>Video file</label>
+          <input id="recordingFile" type="file" accept="video/*" required />
+        </div>
+        <div class="form-group">
+          <label>Upload progress</label>
+          <div style="background:var(--surface-soft);border-radius:8px;padding:6px;border:1px solid var(--border);">
+            <div id="recordingUploadProgress" style="height:18px;width:0%;background:var(--accent);border-radius:6px;color:#fff;font-weight:700;text-align:center;line-height:18px;font-size:12px;"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Related booking (optional)</label>
+          <select id="recordingBookingId">
+            <option value="">None</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:12px;">
+          <button type="button" class="btn-secondary" onclick="closeRecordingUploadModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Submit recording</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeAuthModal()">×</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="authTabLogin" onclick="setAuthView('login')">Sign In</button>
+        <button class="auth-tab" id="authTabSignup" onclick="setAuthView('signup')">Sign Up</button>
+      </div>
+      <div id="authLoginView">
+        <h2>Welcome back</h2>
+        <p>Sign in to manage your bookings and listings.</p>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password" />
+        </div>
+        <button class="btn-primary btn-block" onclick="submitLogin()">Sign In</button>
+      </div>
+      <div id="authSignupView" class="hidden">
+        <h2>Create your account</h2>
+        <p>Join as a user, broker, or porter and start renting and managing vehicles today.</p>
+        <div class="form-group">
+          <label>Full name</label>
+          <input type="text" id="signupName" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="signupEmail" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signupPassword" placeholder="Create password" />
+        </div>
+        <div class="form-group">
+          <label>Account type</label>
+          <select id="signupRole">
+            <option value="user">User</option>
+            <option value="broker">Broker</option>
+            <option value="porter">Porter</option>
+          </select>
+        </div>
+        <button class="btn-primary btn-block" onclick="submitSignup()">Create account</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-card small">
+      <button class="modal-close" onclick="closeCheckoutModal()">×</button>
+      <h2>Confirm booking</h2>
+      <p id="checkoutHeading">Confirm your rental with a secure payment.</p>
+      <div class="form-group">
+        <label>Payment method</label>
+        <select id="checkoutMethod">
+          <option value="card">Credit / Debit card</option>
+          <option value="paypal">PayPal</option>
+          <option value="apple">Apple Pay</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Guest name</label>
+        <input id="checkoutGuestName" type="text" placeholder="Your full name" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input id="checkoutGuestEmail" type="email" placeholder="you@example.com" />
+      </div>
+      <div class="booking-pricebreak">
+        <div><span>Listing total</span><span id="checkoutConfirmTotal"></span></div>
+        <div><span>Service fee</span><span id="checkoutConfirmFee"></span></div>
+        <div class="booking-total"><span>Amount due</span><span id="checkoutConfirmAmount"></span></div>
+      </div>
+      <button class="btn-primary btn-block" onclick="submitCheckout()">Complete booking</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="workflowModal">
+    <div class="modal-card large" id="workflowModalCard">
+      <button class="modal-close" onclick="closeWorkflowModal()">×</button>
+      <div id="workflowModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="signatureModal">
+    <div class="modal-card large">
+      <button class="modal-close" onclick="closeSignatureModal()">×</button>
+      <div class="signature-modal-content">
+        <h2>Client Signature</h2>
+        <p>Sign to confirm the rental agreement and release the vehicle.</p>
+        <div class="signature-canvas-wrapper">
+          <canvas id="signatureCanvas"></canvas>
+        </div>
+        <div class="signature-actions">
+          <button class="btn-secondary" onclick="clearSignature()">Clear</button>
+          <button class="btn-primary" onclick="saveSignature()">Save signature</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMessage"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

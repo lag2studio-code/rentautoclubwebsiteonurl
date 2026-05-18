@@ -1,0 +1,69 @@
+[
+  {
+    "id": "booking-1778711717075",
+    "brokerId": "user-1778711617568",
+    "brokerName": "acceptaccept accept accept accept ",
+    "clientName": "wsdfvsdgvswsdfvsdgvs",
+    "clientEmail": "privateuseonly1011@gmail.com",
+    "clientPhone": "wsdfvsdgvswsdfvsdgvswsdfvsdgvswsdfvsdgvswsdfvsdgvs",
+    "listingId": "listing-1",
+    "listingTitle": "Audi A6 Prestige",
+    "rentalDate": "11111-11-11",
+    "duration": 3,
+    "basePrice": 79,
+    "brokerMarkup": 20,
+    "totalPrice": 257,
+    "pickupLocation": "Berlin",
+    "dropoffLocation": "Berlin",
+    "status": "pending_documents",
+    "licenseToken": "license-1778711716957-tlvv09mgj",
+    "notes": "",
+    "createdAt": "2026-05-13T22:35:17.076Z",
+    "documents": [],
+    "inspectionVideo": null,
+    "porterId": null,
+    "reservationDeposit": 0,
+    "remainingPayment": 257,
+    "safetyDeposit": 500,
+    "vipApproval": false,
+    "adminApproval": null,
+    "timeline": [
+      {
+        "timestamp": "2026-05-13T22:35:17.076Z",
+        "action": "booking_created",
+        "description": "Booking initiated by broker"
+      }
+    ]
+  },
+  {
+    "id": "booking-1",
+    "brokerId": "user-broker1",
+    "clientName": "John Smith",
+    "clientEmail": "john@example.com",
+    "clientPhone": "+1234567890",
+    "listingId": "listing-1",
+    "listingTitle": "Audi A6 Prestige",
+    "rentalDate": "2026-05-26",
+    "duration": 3,
+    "basePrice": 79,
+    "brokerMarkup": 20,
+    "totalPrice": 237,
+    "status": "pending_documents",
+    "createdAt": "2026-05-10T10:00:00Z",
+    "documents": [],
+    "inspectionVideo": null,
+    "porterId": null,
+    "reservationDeposit": 0,
+    "remainingPayment": 237,
+    "safetyDeposit": 500,
+    "vipApproval": false,
+    "adminApproval": null,
+    "timeline": [
+      {
+        "timestamp": "2026-05-10T10:00:00Z",
+        "action": "booking_created",
+        "description": "Booking initiated by broker"
+      }
+    ]
+  }
+]
